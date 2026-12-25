@@ -12,7 +12,7 @@ nav button{min-width:0}nav b{font-size:clamp(15px,4.6vw,18px)}#entry .intro,.fli
 #pick{padding:13px;background:#edf2e9;border-radius:15px;margin-bottom:14px}#pick p{font-size:14px}#pick a{margin-top:8px}#spots button{width:100%;display:flex;align-items:center;gap:10px;min-height:60px;text-align:left;border-bottom:1px solid #d8e2da;padding:8px 2px}#spots small{display:block;color:#536763}#spots button:after{content:'⌖';margin-left:auto;font-size:22px;color:#157266}#spots button[aria-pressed=true]{background:#eaf2eb}
 @media print{#atlas{display:none!important}}</style></head>
 <body><main><header><canvas aria-hidden="true"></canvas><small>松山　/　EHIME</small><h1>마쓰야마</h1><p>겨울 가족여행 · 2박 3일</p><p>2026. 12. 25 — 27</p></header>
-<nav aria-label="여행 날짜와 입국 준비"><button><b>25일 금</b>도고 도착</button><button><b>26일 토</b>성 · 온천</button><button><b>27일 일</b>귀국</button><button><b>입국 준비</b>VJW</button><button><b>지도</b>장소</button></nav><div id="days"></div><section hidden id="entry">
+<nav aria-label="여행 날짜와 입국 준비"><button><b>25일 금</b>도고 야경</button><button><b>26일 토</b>도베 · 성</button><button><b>27일 일</b>귀국</button><button><b>입국 준비</b>VJW</button><button><b>지도</b>장소</button></nav><div id="days"></div><section hidden id="entry">
 <h2>일본 입국 준비</h2><p class="sub">Visit Japan Web · 12월 25일 마쓰야마 도착</p>
 <div class="intro"><strong>출발 전에 각자 준비해 주세요</strong><p>여권 · 항공권 · 이메일 · 숙소 예약 내역</p><p>이 안내를 열어 둔 채 아래 버튼으로 공식 사이트를 새 탭에서 열어 주세요. 개인정보는 공식 사이트에서만 입력하세요.</p>
 <a class="start" target="_blank" rel="noopener" href="https://www.vjw.digital.go.jp/">Visit Japan Web 시작하기</a>
@@ -64,26 +64,31 @@ const schedule=[
 ['13:05','인천 출발','제주항공 7C1703 · 마쓰야마 14:40 도착. 공항에서 기다리며 1층 안내센터에서 관광 쿠폰을 받고, 가족 셔틀 동승 여부를 확인해요.'],
 ['16:35','김해 출발','에어부산 BX703 · 마쓰야마 17:40 도착 예정.'],
 ['17:40','국제선 도착장에서 합류','부모님은 입국심사와 짐 찾기, 세관을 마치고 나오면 실내 출구 앞에서 기다려 주세요. 세 명이 만나서 함께 이동해요.',pin(air,'Matsuyama Airport 지도')],
-['18:40','공항 → 도고온천역','Matsuyama Airport → Dogo Onsen (道後温泉駅)<br>에어부산 무료 셔틀은 19:20 도착 예정. 항공사가 다른 세 명의 동승이 허용될 때만 이용해요.',rides+box('동승이 어렵거나 놓치면',p('세 명 함께 도고온천역행 리무진을 타세요. 현금 1인 ¥1,200. 마쓰야마시역(Matsuyama City Station) 종점 차량은 피하세요.')+p('19:00 출발 → 19:40 도착<br>19:15 출발 → 20:00 도착'))+pin(dogo,'도고온천역 지도')+route(air,dogo,'공항 → 도고','transit')],
-['19:35','숙소 체크인','도고온천역(Dogo Onsen)에서 도고공원역(Dogo Koen · 道後公園駅) 방향으로 걸어요. 짐을 두고 잠깐 쉬었다가 19:55쯤 출발해요. 늦게 도착하면 식사 일정도 늦춰요.',route(dogo,park,'두 역 사이 도보')+pin(park,'도고공원역 지도')],
-['20:10','스키야키 또는 샤브샤브','시노노메사이까지 숙소에서 도보 약 10~15분 예상. 내일 점심에 야키니쿠를 먹으니 오늘은 전골로 즐겨요.',food,'현장 방문'],
-['22:00','숙소에서 휴식','다음 날 아침은 숙소에서 간단하게 먹어요.',walk(park,'도고공원역까지')]]],
-['마쓰야마성부터 온천까지','10:51 오카이도에서 버스를 타요. 점심은 게이슈, 저녁은 18:30 운카이 예약이에요.',[
+['18:40','공항 → 도고온천역','Matsuyama Airport → Dogo Onsen (道後温泉駅)<br>에어부산 무료 셔틀은 19:20 도착 예정. 가족 세 명 동승 가능하다고 현장에서 안내받았어요. 합류하면 바로 승차장으로 가요.',rides+box('동승이 어렵거나 놓치면',p('세 명 함께 도고온천역행 리무진을 타세요. 현금 1인 ¥1,200. 마쓰야마시역(Matsuyama City Station) 종점 차량은 피하세요.')+p('19:00 출발 → 19:40 도착<br>19:15 출발 → 20:00 도착'))+pin(dogo,'도고온천역 지도')+route(air,dogo,'공항 → 도고','transit')],
+['19:35','숙소 체크인','도고온천역(Dogo Onsen)에서 도고공원역(Dogo Koen · 道後公園駅) 방향으로 걸어요. 짐을 두고 잠깐 쉬었다가 19:45쯤 출발해요. 늦게 도착하면 식사 일정도 늦춰요.',route(dogo,park,'두 역 사이 도보')+pin(park,'도고공원역 지도')],
+['20:00','저녁 · 스키야키 또는 만마 우동','온천에 가려면 19:45쯤 숙소에서 나와요. 가볍게 먹을 땐 만마, 여유롭게 전골을 먹을 땐 시노노메사이로 가요.',food,'현장 방문'],
+['21:15','도고온천 야경','본관 외관을 보고 아스카노유까지 걸어요. 식사가 늦어지거나 피곤하면 바로 숙소로 돌아가요.',walk('道後温泉本館','본관까지')+route('道後温泉本館','道後温泉別館 飛鳥乃湯泉','별관까지 도보')],
+['21:30','아스카노유 · 노천탕','Asuka no Yu (飛鳥乃湯泉) · 1층 대욕장과 노천탕. 22:30 접수 마감, 23:00 폐관. 만석으로 조기 마감되거나 술을 마셨다면 오늘은 쉬어요.',pin('道後温泉別館 飛鳥乃湯泉','별관 지도')+walk('道後温泉別館 飛鳥乃湯泉','걸어가기')+'<a href="https://dogo.jp/" target="_blank" rel="noopener">실시간 혼잡도</a>','선택'],
+['22:30','숙소 복귀','온천 입구에서 만나 함께 돌아가요. 다음 날 아침은 숙소에서 간단히 먹어요.',walk(park,'도고공원역 방향')]]],
+['도베 도자기와 마쓰야마성','09:21 오카이도에서 도베행 버스 탑승 · 11:30 게이슈 점심 · 18:30 운카이 예약',[
 ['08:00','숙소에서 아침','관광 쿠폰과 여권을 챙겨요.'],
-['08:40','노면전차로 오카이도 이동','Dogo Koen → Okaido (大街道)<br>도고공원역에서 3번 또는 5번 시내 방향 탑승. 오카이도역까지 약 10분, 현금 1인 ¥250.',walk(park,'승차역')+pin(oka,'오카이도 전차역')+route(park,oka,'전차 경로','transit')],
-['09:00','마쓰야마성 로프웨이','Shinonomeguchi (東雲口) → Chojaganaru (長者ヶ平)<br>로프웨이로 올라가 전망을 즐겨요. 천수각 계단이 부담되면 광장에서 쉬어도 좋아요. 10:10쯤 하산을 시작해 10:30까지 로프웨이 아래쪽 역으로 돌아와요.',walk('松山城ロープウェイ 東雲口駅舎','로프웨이 입구')+pin('松山城 天守','마쓰야마성 지도')],
-['10:40','오카이도 버스 정류장','Okaido (大街道) 버스 정류장에서 도베 방면 표지를 확인해요. 오카이도구치(Okaidoguchi · 大街道口)와 다른 정류장이에요.',walk('大街道 バス停','정류장 찾기')+more('금연 좌석 먼저 확인',p('타베로그에는 전석 흡연 가능으로 나와요. 출발 전에 금연석과 비자카드 결제가 가능한지 확인해요.')+p('今日の11時半に3人で伺いたいのですが、禁煙席はありますか？ Visaカードは使えますか？')+'<a href="tel:+81899622488">식당 전화</a>'+p('금연석이 없으면 근처 간스이 본점에서 도미밥을 먹고 오카이도를 둘러봐요.')+walk('大街道3-7-8 丸水 本店','간스이 본점'))],
-['10:51','18번 버스 · 도베 방면','오카이도(Okaido · 大街道)에서 오이와바시(Oiwabashi · 大岩橋)행 탑승.<br>11:20 미나미가오카 단치구치(Minamigaoka Danchiguchi · 南ヶ丘団地口) 하차. 버스 29분, 식당까지 도보 약 3분이에요.','<a href="https://www.google.com/maps/dir/?api=1&amp;origin=大街道+バス停+松山市&amp;destination=南ヶ丘団地口+砥部町&amp;travelmode=transit" target="_blank" rel="noopener">버스 경로</a><a href="https://www.iyotetsu.co.jp/railbus/timetable/time/9.pdf#page=3" target="_blank" rel="noopener">토요일 시간표</a>'+pin(south,'하차 정류장 지도')+route(south,'砥部町原町309-3 焼肉慶州','하차 후 도보')+more('기사님께 보여주기',p('南ヶ丘団地口（みなみがおかだんちぐち）に停まりますか？'))],
+['08:30','노면전차로 오카이도 이동','Dogo Koen → Okaido (大街道)<br>도고공원역에서 3번 또는 5번 시내 방향 탑승. 오카이도역까지 약 10분, 현금 1인 ¥250.',walk(park,'승차역')+pin(oka,'오카이도 전차역')+route(park,oka,'전차 경로','transit')],
+['09:05','오카이도 버스 정류장','Okaido (大街道) 버스 정류장에서 도베 방면 표지를 확인해요. 오카이도구치(Okaidoguchi · 大街道口)와 다른 정류장이에요.',walk('大街道 バス停','정류장 찾기')+more('금연 좌석 먼저 확인',p('타베로그에는 전석 흡연 가능으로 나와요. 전화가 연결되면 금연석과 비자카드 결제가 가능한지 확인해요.')+p('今日の11時半に3人で伺いたいのですが、禁煙席はありますか？ Visaカードは使えますか？')+'<a href="tel:+81899622488">식당 전화</a>'+p('금연석이 없으면 시내로 돌아와 간스이 본점에서 도미밥을 먹고 오카이도를 둘러봐요.')+walk('大街道3-7-8 丸水 本店','간스이 본점'))],
+['09:21','18번 버스 · 도베 방면','오카이도(Okaido · 大街道)에서 단소구치(Dansoguchi · 断層口)행 탑승. 토리타니구치(Toritaniguchi · 通谷口)에서 내려 도예관까지 도보 약 1분. 기사님께 하차 지점을 확인해요.',route('松山市 大街道 バス停','砥部町 通谷口 バス停','버스 경로','transit')+'<a href="https://www.iyotetsu.co.jp/railbus/timetable/time/9.pdf#page=3" target="_blank" rel="noopener">주말 시간표</a>'+more('기사님께 보여주기',p('砥部焼陶芸館に行きたいです。通谷口に停まりますか？'))],
+['10:00','도베야키 도예관','砥部焼陶芸館 · 1층에서 도자기 전시와 그릇을 구경해요. 10:45쯤 직원에게 택시 호출을 부탁해요.',pin('砥部焼陶芸館 宮内83','도예관 지도')+route('砥部町 通谷口 バス停','砥部焼陶芸館','입구까지 도보')+more('택시 부탁하기',p('11時ごろ、焼肉慶州 原町店までタクシーを1台呼んでいただけますか？'))],
+['11:00','게이슈로 이동','택시로 이동해요. 버스는 通谷口에서 마쓰야마시역 방면으로 타고 미나미가오카 단치구치(Minamigaoka Danchiguchi · 南ヶ丘団地口) 하차 후 도보 약 3분. 배차는 현장에서 확인해요.',route('砥部焼陶芸館','砥部町原町309-3 焼肉慶州','차량 경로','driving')+route('砥部町 通谷口 バス停',south,'버스 경로','transit')+route(south,'砥部町原町309-3 焼肉慶州','하차 후 도보')],
 ['11:30','야키니쿠 게이슈 하라마치점','焼肉慶州 原町店 · 砥部町原町309-3<br>12:50까지 약 80분간 점심을 먹어요.','<a href="https://maps.app.goo.gl/DT2JTPksAtEjTJMR9?g_st=ic" target="_blank" rel="noopener">식당 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=焼肉慶州原町店+砥部町原町309-3&amp;travelmode=walking" target="_blank" rel="noopener">걸어가기</a><a href="tel:+81899622488">전화</a>','현장 방문'],
-['12:50','택시로 도고온천 복귀','13시쯤 출발해 이동에 30~45분 정도 잡아요. 본관에서 대기 시간을 확인하고 여유가 있으면 상점가를 둘러봐요.',walk('道後温泉本館','차량 경로','driving')+more('기사님께 보여주기',p('道後温泉本館の近くまでお願いします。'))],
-['14:30','도고온천 본관','영탕 3층 개인 휴게실 코스 희망. 90분, 1인 ¥2,500. 휴게실은 가족끼리, 목욕은 남녀별 공용탕에서 해요.',pin('松山市 道後温泉本館','본관 지도')+walk('道後温泉本館','본관 길찾기')+'<a href="https://dogo.jp/">혼잡도 확인</a>'+more('대기가 길면',p('영탕 2층 휴게실 60분 ¥2,000 또는 아스카노유 일반탕을 이용해요. 공항에서 받은 무료 입욕권이 있는지 확인하세요.')+walk('道後温泉別館 飛鳥乃湯泉','아스카노유')),'현장 접수'],
-['16:00','숙소에서 휴식','저녁 준비 후 17:45에 출발해요.'],
-['17:45','도고공원역 → 오카이도역','Dogo Koen → Okaido<br>3번 또는 5번 탑승 후 오카이도역 하차. ANA 호텔까지 도보 약 2분.',walk(park,'도고공원역')+route(park,oka,'전차 경로','transit')+route(oka,'ANAクラウンプラザホテル松山','호텔까지 도보')],
+['13:00','택시로 마쓰야마성 이동','점심이 끝나기 전에 택시를 부탁해요. 로프웨이 아래쪽 승강장까지 이동은 약 30~45분 예상이에요.',route('砥部町原町309-3 焼肉慶州','松山城ロープウェイ 東雲口駅舎','차량 경로','driving')+more('기사님께 보여주기',p('松山城ロープウェイの東雲口駅舎までお願いします。'))],
+['14:00','마쓰야마성 로프웨이','Shinonomeguchi (東雲口) → Chojaganaru (長者ヶ平)<br>로프웨이로 올라가 전망을 즐겨요. 천수각 계단이 부담되면 광장에서 쉬어도 좋아요. 15:30쯤 하산해요.',walk('松山城ロープウェイ 東雲口駅舎','로프웨이 입구')+pin('松山城 天守','마쓰야마성 지도')],
+['16:00','오카이도 상점가와 카페','Okaido · 상점가를 둘러보고 카페에서 느긋하게 쉬어요. 피곤하면 쇼핑은 생략해요.',walk('大街道商店街','상점가까지')+pin('松山市 大街道 カフェ','근처 카페')],
+['18:00','ANA 호텔로 이동','오카이도역(Okaido)에서 도보 약 2분. 18:20까지 호텔 6층으로 올라가요.',walk('ANAクラウンプラザホテル松山','호텔 길찾기')],
 ['18:30','운카이 · 오기 가이세키','日本料理 雲海 · ANA 크라운플라자 마쓰야마 6층. 3인 ¥54,000, 음료 별도. 조용한 금연 의자석을 요청했어요.',pin('松山市 ANAクラウンプラザホテル松山 日本料理 雲海','운카이 지도')+walk('ANAクラウンプラザホテル松山','호텔 길찾기')+'<a href="tel:+81899335511">식당 전화</a>'+more('예약 안내',p('예약번호는 예약자 이메일에서 확인해요. 변경·취소 수수료는 25일 30%, 26일 100%입니다.')),'예약 확정'],
 ['20:45','숙소로 돌아가기','Okaido → Dogo Koen<br>오카이도역에서 도고온천(Dogo Onsen)행 전차를 타고 도고공원역에서 내려요.',walk(oka,'오카이도역')+route(oka,park,'귀가 전차','transit')]]],
-['함께 공항으로','11시 체크아웃 · 출발 시간이 달라도 공항까지 함께 가요.',[
-['08:00','아침 선택 · 만마 나베야키 우동','첫날 우동을 건너뛰었다면 08:15쯤 들러요. 일요일 아침 공지는 08:00~10:00이지만 다른 사이트와 시간이 달라 출발 전 확인해요. 닫혀 있으면 숙소에서 간단히 먹어요.',udon,'선택'],
-['09:00','도고공원 산책','가볍게 한 바퀴 걷고 10시까지 숙소로 돌아와요.',walk('道後公園 湯築城跡','도고공원 길찾기')+route(noodle,'松山市 道後公園 湯築城跡','만마 → 공원 도보')],
+['도고온천에서 시작하는 아침','07:00 본관 현장 접수 · 11:00 체크아웃 · 세 명 함께 공항으로 가요.',[
+['06:40','숙소 출발','전날 밤에 짐을 미리 정리해 두세요. 수건과 갈아입을 옷을 챙겨요.',walk('道後温泉本館','본관까지 도보')],
+['07:00','도고온천 본관','07:00 입장 목표 · 영탕 3층 개인 휴게실 코스 희망. 90분, 1인 ¥2,500. 휴게실은 가족끼리, 목욕은 남녀별 공용탕에서 해요.',pin('松山市 道後温泉本館','본관 지도')+walk('道後温泉本館','본관 길찾기')+'<a href="https://dogo.jp/">혼잡도 확인</a>'+more('대기가 길면',p('체크아웃을 위해 오래 기다리지 말고 영탕 2층 휴게실 60분 ¥2,000 또는 아스카노유 일반탕을 이용해요. 공항에서 받은 무료 입욕권이 있는지 확인하세요.')+walk('道後温泉別館 飛鳥乃湯泉','아스카노유')),'현장 접수'],
+['08:45','아침 선택 · 만마 나베야키 우동','첫날 우동을 건너뛰었다면 08:45쯤 들러요. 일요일 아침 공지는 08:00~10:00이지만 다른 사이트와 시간이 달라 출발 전 확인해요. 닫혀 있으면 숙소에서 간단히 먹어요.',udon+route('道後温泉本館',noodle,'본관 → 만마'),'선택'],
+['09:30','도고온천 상점가 산책','가게가 문을 연 곳 위주로 가볍게 걸어요. 도고공원은 선택이에요. 늦어도 10:15까지 숙소로 돌아가 짐을 마무리해요.',walk('道後ハイカラ通り','상점가까지')+walk('道後公園 湯築城跡','도고공원까지')],
 ['11:00','체크아웃','세 명이 짐을 가지고 도고온천역(Dogo Onsen · 道後温泉駅)으로 이동해요. 버스 탑승 위치부터 확인하고 점심은 공항에서 여유 있게 먹어요.',walk(dogo,'도고온천역')],
 ['11:57','공항행 리무진','Dogo Onsen → Matsuyama Airport (MYJ)<br>기본 일정은 11:45까지 정류장 도착, 11:57 출발 → 12:35 공항 도착. 현금 3인 ¥3,600.',pin('松山市 道後温泉駅前 バス停','역 앞 정류장 지도')+route(dogo,air,'공항행 경로','transit')+more('무료 셔틀 동승이 확인됐다면',p('제주항공 편에 세 명 모두 탈 수 있다고 미리 확인한 경우에만 12:40 셔틀 → 13:20 공항 도착. 승차 위치는 리무진과 다를 수 있어요.'))+more('11:57 리무진을 놓쳤다면',p('다음 리무진 12:32 → 13:10. 그다음은 13:07 → 13:45로 인천행 수속 시간이 빠듯해요.'))],
 ['12:35','공항 점심과 탑승 준비','공항에서 함께 식사하고 제주항공 수속을 진행해요. 헤어지기 전에 에어부산 카운터와 대기 장소, 출국장 위치를 함께 확인해요.'],
@@ -101,24 +106,26 @@ const places=[
 ['만마','mammam',33.850575,132.787827,1,2,noodle,'25일 저녁 또는 27일 아침 후보 · 나베야키 우동'],
 ['우오타케','Uotake',33.851918,132.785912,1,2,'道後 魚武 道後湯之町13-19','25일 늦은 저녁 대안 · 향토 요리'],
 ['오카이도역','Okaido',33.84121,132.77047,2,0,oka,'26일 전차 하차 · 도베행 버스는 별도 정류장'],
-['마쓰야마성 로프웨이','Shinonomeguchi',33.84446,132.77171,2,0,'松山城ロープウェイ 東雲口駅舎','26일 09:00 · 산 아래 승강장'],
-['마쓰야마성','Matsuyama Castle',33.84554,132.76572,2,3,'松山城 天守 松山市','26일 오전 · 천수각'],
+['마쓰야마성 로프웨이','Shinonomeguchi',33.84446,132.77171,2,0,'松山城ロープウェイ 東雲口駅舎','26일 14:00 · 산 아래 승강장'],
+['마쓰야마성','Matsuyama Castle',33.84554,132.76572,2,3,'松山城 天守 松山市','26일 오후 · 천수각'],
 ['게이슈 하라마치점','Yakiniku Keishu · Tobe',33.773762,132.793321,3,2,'砥部町原町309-3 焼肉慶州 原町店','26일 11:30 · 야키니쿠, 금연석 확인'],
-['도고온천 본관','Dogo Onsen Honkan',33.852067,132.786388,1,3,'道後温泉本館','26일 14:30 · 현장 접수'],
-['아스카노유','Asuka no Yu',33.8524175,132.7849485,1,3,'道後温泉別館 飛鳥乃湯泉','26일 본관 대기 시 대안'],
+['도고온천 본관','Dogo Onsen Honkan',33.852067,132.786388,1,3,'道後温泉本館','27일 07:00 · 3층 개인 휴게실 현장 접수 목표'],
+['아스카노유','Asuka no Yu',33.8524175,132.7849485,1,3,'道後温泉別館 飛鳥乃湯泉','25일 21:30 · 노천탕 선택'],
 ['운카이','Unkai · ANA Crowne Plaza Matsuyama',33.840806,132.768694,2,2,'ANAクラウンプラザホテル松山 日本料理 雲海','26일 18:30 예약 · 호텔 6층'],
-['도고공원','Dogo Park',33.848413,132.786803,1,3,'道後公園 湯築城跡','27일 아침 산책']
+['도고공원','Dogo Park',33.848413,132.786803,1,3,'道後公園 湯築城跡','27일 아침 산책 선택'],
+['도베야키 도예관','Tobeyaki Togeikan',33.759055,132.789751,3,3,'砥部焼陶芸館 宮内83','26일 10:00 · 도자기 전시와 쇼핑'],
+['도고온천 상점가','Dogo Haikara Dori · 역 앞 입구',33.85059,132.78507,1,3,'道後ハイカラ通り','27일 09:30 · 역 앞에서 산책']
 ];
 const colors=['#25648e','#72468b','#b54920','#087263'],areas=[...document.querySelectorAll('#areas button')],xy=t=>t.slice(2,4);
 let atlas,layer,region=0,selected=-1,loading=false;
 function badge(n,group=''){return '<span class="dot '+(group?'group':'')+'" style="--clr:'+colors[places[n][5]]+'">'+(group||n+1)+'</span>'}
 function listPins(){let html='';places.forEach((t,n)=>{if(!region||t[4]===region)html+='<button aria-pressed="'+(n===selected)+'" data-n="'+n+'">'+badge(n)+'<span><b>'+t[0]+'</b><small>'+t[1]+'</small></span></button>'});$('#spots').innerHTML=html;$('#spots').querySelectorAll('button').forEach(b=>b.onclick=()=>{focusSpot(+b.dataset.n);$('#areas').scrollIntoView({block:'start'});window.scrollBy(0,-$('nav').offsetHeight-4)})}
-function focusSpot(n){let [name,en,y,x,z,k,q,desc]=places[n];selected=n;$('#pick').innerHTML='<strong>'+(n+1)+' · '+name+'</strong>'+p(en+'<br>'+desc)+(n===10?'<a href="https://maps.app.goo.gl/DT2JTPksAtEjTJMR9?g_st=ic" target="_blank" rel="noopener">구글 지도</a>':pin(q,n===1?'동네 지도':'구글 지도'))+(n===1?'':'<a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('愛媛県 '+q)+'&travelmode='+(n===0||n===10?'transit':'walking')+'" target="_blank" rel="noopener">'+(n===0||n===10?'대중교통':'도보 길찾기')+'</a>')+(n===7?pin('松山市 大街道 バス停','버스 정류장'):'');listPins();if(atlas){atlas.setView([y,x],n===0?16:18,{animate:false});drawPins()}}
+function focusSpot(n){let [name,en,y,x,z,k,q,desc]=places[n];selected=n;$('#pick').innerHTML='<strong>'+(n+1)+' · '+name+'</strong>'+p(en+'<br>'+desc)+(n===10?'<a href="https://maps.app.goo.gl/DT2JTPksAtEjTJMR9?g_st=ic" target="_blank" rel="noopener">구글 지도</a>':pin(q,n===1?'동네 지도':'구글 지도'))+(n===1?'':'<a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('愛媛県 '+q)+'&travelmode='+(n===0||n===10||n===15?'transit':'walking')+'" target="_blank" rel="noopener">'+(n===0||n===10||n===15?'대중교통':'도보 길찾기')+'</a>')+(n===7?pin('松山市 大街道 バス停','버스 정류장'):'');listPins();if(atlas){atlas.setView([y,x],n===0?16:18,{animate:false});drawPins()}}
 function drawPins(){layer.clearLayers();let groups=[];places.forEach((t,n)=>{if(region&&region!==t[4])return;let pt=atlas.latLngToLayerPoint(xy(t)),g=groups.find(a=>places[a[0]][4]===t[4]&&atlas.latLngToLayerPoint(xy(places[a[0]])).distanceTo(pt)<32);if(g)g.push(n);else groups.push([n])});
 groups.forEach(g=>{let n=g.includes(selected)?selected:g[0],t=places[n],multi=g.length>1,label=multi?areas[t[4]].textContent+' '+g.length:'',w=multi?74:32;
 let marker=L.marker(xy(t),{title:label||t[0],zIndexOffset:n===selected?500:0,icon:L.divIcon({className:'placeIcon',html:badge(n,label),iconSize:[w,32],iconAnchor:[w/2,16]})}).addTo(layer);
 marker.on('click',()=>{if(!multi)focusSpot(n);else if(!region)choose(t[4]);else atlas.setView(xy(t),Math.min(19,atlas.getZoom()+2))});if(selected===n&&!multi)marker.bindTooltip(t[0],{permanent:true,direction:'top',offset:[0,-18]})})}
-function choose(i){region=i;selected=-1;areas.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));let rows=places.filter(t=>!i||t[4]===i);$('#pick').innerHTML=['서쪽은 공항, 북동쪽은 도고, 남쪽은 도베예요. 지역 핀을 누르면 확대돼요.','숙소는 보라색 2번 핀이에요. 온천과 식당은 번호를 눌러 확인하세요.','오카이도역에서 북쪽으로 걸으면 로프웨이 승강장이 나와요.','게이슈는 마쓰야마 남쪽 도베에 있어요.','가족은 국제선 도착장 안에서 만나요.'][i];listPins();if(atlas){atlas.invalidateSize();atlas.fitBounds(rows.map(xy),{padding:[44,48],maxZoom:i===4?16:17,animate:false});drawPins()}if(rows.length===1)focusSpot(places.indexOf(rows[0]))}
+function choose(i){region=i;selected=-1;areas.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));let rows=places.filter(t=>!i||t[4]===i);$('#pick').innerHTML=['서쪽은 공항, 북동쪽은 도고, 남쪽은 도베예요. 지역 핀을 누르면 확대돼요.','숙소는 보라색 2번 핀이에요. 온천과 식당은 번호를 눌러 확인하세요.','오카이도역에서 북쪽으로 걸으면 로프웨이 승강장이 나와요.','16번 도예관에서 구경 후 11번 게이슈로 이동해요.','가족은 국제선 도착장 안에서 만나요.'][i];listPins();if(atlas){atlas.invalidateSize();atlas.fitBounds(rows.map(xy),{padding:[44,48],maxZoom:i===4?16:17,animate:false});drawPins()}if(rows.length===1)focusSpot(places.indexOf(rows[0]))}
 function startMap(){if(atlas){atlas.invalidateSize();return}if(loading)return;loading=true;
 $('#atlas .legend').innerHTML=['교통','숙소 인근','식당','관광'].map((v,i)=>'<span><i style="background:'+colors[i]+'"></i> '+v+'</span>').join('');
 areas.forEach((b,i)=>b.onclick=()=>choose(i));choose(0);
