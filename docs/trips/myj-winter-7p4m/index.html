@@ -27,7 +27,7 @@ nav button{min-width:0}nav b{font-size:clamp(15px,4.6vw,18px)}#entry .intro,.fli
 <footer><details><summary>공항에서 보여줄 일본어</summary><p>가족 3명이 같은 무료 버스를 탈 수 있을까요?</p><p lang="ja">私は済州航空、両親はエアプサンを利用します。家族3人で同じ無料シャトルバスに乗れますか？</p><p>부산행 에어부산 수속 장소가 어디인가요?</p><p lang="ja">釜山行きのエアプサンのチェックインカウンターはどこですか？</p></details>
 <details><summary>준비물 체크</summary><div id="checks"></div><small>체크 표시는 이 브라우저에만 저장돼요.</small></details>
 <details><summary>공식 시간표와 이용 안내</summary><a href="https://experience.visitehimejapan.com/ko/updates/update-003/">부산 셔틀</a><a href="https://experience.visitehimejapan.com/ko/updates/update-002/">인천 셔틀</a><a href="https://www.iyotetsu.co.jp/railbus/limousine/airport/202612/timetable.pdf">리무진 시간표</a><a href="https://dogo.jp/">도고온천</a><a href="https://www.matsuyama-airport.co.jp/">공항 안내</a></details>
-<div class="util"><button id="zoom" aria-pressed="false">글자 크게</button><button id="share">일정 공유</button><button id="print">전체 인쇄</button></div><div id="status" role="status"></div><small>일본 현지 시각 · 한국과 시차 없음<br>12월 21일 기준 예상 일정입니다. 항공편은 당일 항공사 안내를 우선하세요. 숙소 주소와 예약번호는 개인 예약 내역에서 확인하세요.</small></footer></main>
+<div class="util"><button id="zoom" aria-pressed="false">글자 크게</button><button id="share">일정 공유</button><button id="print">전체 인쇄</button></div><div id="status" role="status"></div><small>일본 현지 시각 · 한국과 시차 없음<br>12월 25일 기준 예상 일정입니다. 항공편은 당일 항공사 안내를 우선하세요. 숙소 주소와 예약번호는 개인 예약 내역에서 확인하세요.</small></footer></main>
 <script>
 const $=s=>document.querySelector(s),ctx=$('canvas').getContext('2d');
 function paint(){let c=ctx,w=c.canvas.clientWidth,h=c.canvas.clientHeight;c.canvas.width=w*2;c.canvas.height=h*2;c.scale(2,2);let g=c.createLinearGradient(0,0,w,h*.28);['#113839','#184a4e','#518687','#c1c6a7'].forEach((v,i)=>g.addColorStop([0,.43,.75,1][i],v));c.fillStyle=g;c.fillRect(0,0,w,h);c.translate(w*.773,h*.86);let s=Math.min(w/410,1.28);c.scale(s,s);
@@ -52,12 +52,14 @@ const schedule=[
 ['19:35','숙소 체크인','도고온천역에서 도고공원역 방향으로 걸어요. 짐을 두고 잠깐 쉬었다가 19:55쯤 출발해요. 늦게 도착하면 식사 일정도 늦춰요.',walk(park,'숙소 근처 역까지')],
 ['20:10','와규 저녁 식사','숙소에서 도보 약 10~15분 예상. 세 곳 모두 당일 빈자리에 따라 입장해요.',food,'현장 방문'],
 ['22:00','숙소에서 휴식','다음 날 아침은 숙소에서 간단하게 먹어요.',walk(park,'도고공원역까지')]]],
-['마쓰야마성부터 온천까지','저녁 6시 30분 운카이 예약이 있어요.',[
+['마쓰야마성부터 온천까지','10:51 오카이도에서 버스를 타요. 점심은 게이슈, 저녁은 18:30 운카이 예약이에요.',[
 ['08:00','숙소에서 아침','관광 쿠폰과 여권을 챙겨요.'],
 ['08:40','노면전차로 오카이도 이동','도고공원역에서 3번 또는 5번 시내 방향 탑승. 오카이도역까지 약 10분, 현금 1인 ¥250.',walk(park,'승차역')+walk(oka,'하차역','transit')],
-['09:00','마쓰야마성 로프웨이','로프웨이로 올라가 전망을 즐겨요. 천수각 계단이 부담되면 광장에서 쉬어도 좋아요. 10:35쯤 내려올 준비를 해요.',walk('松山城ロープウェイ 東雲口駅舎','로프웨이 입구')],
-['10:50','간스이 본점 · 도미밥','丸水 本店 · 11시 개점, 전석 금연. 선착순 입장이라 조금 일찍 가요. 재료 소진 시 조기 마감.',walk('大街道3-7-8 丸水 本店'),'현장 방문'],
-['12:00','오카이도 상점가','기념품과 간식을 보고 13:30쯤 도고온천행 전차를 타요. 도고공원역에 내려 숙소에서 쉬어요.',walk(oka,'오카이도역')],
+['09:00','마쓰야마성 로프웨이','로프웨이로 올라가 전망을 즐겨요. 천수각 계단이 부담되면 광장에서 쉬어도 좋아요. 10:10쯤 하산을 시작해 10:30까지 로프웨이 아래쪽 역으로 돌아와요.',walk('松山城ロープウェイ 東雲口駅舎','로프웨이 입구')],
+['10:40','오카이도 버스 정류장','大街道 버스 정류장에서 도베 방면 표지를 확인해요. 大街道口와 다른 정류장이에요.',walk('大街道 バス停','정류장 찾기')+more('금연 좌석 먼저 확인',p('타베로그에는 전석 흡연 가능으로 나와요. 출발 전에 금연석과 비자카드 결제가 가능한지 확인해요.')+p('今日の11時半に3人で伺いたいのですが、禁煙席はありますか？ Visaカードは使えますか？')+'<a href="tel:+81899622488">식당 전화</a>'+p('금연석이 없으면 근처 간스이 본점에서 도미밥을 먹고 오카이도를 둘러봐요.')+walk('大街道3-7-8 丸水 本店','간스이 본점'))],
+['10:51','18번 버스 · 도베 방면','大街道에서 大岩橋행 탑승 → 11:20 南ヶ丘団地口 하차. 버스 29분, 식당까지 도보 약 3분이에요.','<a href="https://www.google.com/maps/dir/?api=1&amp;origin=大街道+バス停+松山市&amp;destination=南ヶ丘団地口+砥部町&amp;travelmode=transit" target="_blank" rel="noopener">버스 경로</a><a href="https://www.iyotetsu.co.jp/railbus/timetable/time/9.pdf#page=3" target="_blank" rel="noopener">토요일 시간표</a>'+more('기사님께 보여주기',p('南ヶ丘団地口（みなみがおかだんちぐち）に停まりますか？'))],
+['11:30','야키니쿠 게이슈 하라마치점','焼肉慶州 原町店 · 砥部町原町309-3<br>12:50까지 약 80분간 점심을 먹어요.','<a href="https://maps.app.goo.gl/DT2JTPksAtEjTJMR9?g_st=ic" target="_blank" rel="noopener">식당 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=焼肉慶州原町店+砥部町原町309-3&amp;travelmode=walking" target="_blank" rel="noopener">걸어가기</a><a href="tel:+81899622488">전화</a>','현장 방문'],
+['12:50','택시로 도고온천 복귀','13시쯤 출발해 이동에 30~45분 정도 잡아요. 본관에서 대기 시간을 확인하고 여유가 있으면 상점가를 둘러봐요.',walk('道後温泉本館','차량 경로','driving')+more('기사님께 보여주기',p('道後温泉本館の近くまでお願いします。'))],
 ['14:30','도고온천 본관','영탕 3층 개인 휴게실 코스 희망. 90분, 1인 ¥2,500. 휴게실은 가족끼리, 목욕은 남녀별 공용탕에서 해요.',walk('道後温泉本館','본관 길찾기')+'<a href="https://dogo.jp/">혼잡도 확인</a>'+more('대기가 길면',p('영탕 2층 휴게실 60분 ¥2,000 또는 아스카노유 일반탕을 이용해요. 공항에서 받은 무료 입욕권이 있는지 확인하세요.')+walk('道後温泉別館 飛鳥乃湯泉','아스카노유')),'현장 접수'],
 ['16:00','숙소에서 휴식','저녁 준비 후 17:45에 출발해요.'],
 ['17:45','도고공원역 → 오카이도역','3번 또는 5번 탑승 후 오카이도역 하차. ANA 호텔까지 도보 약 2분.',walk(park,'도고공원역')+walk(oka,'오카이도역','transit')],
